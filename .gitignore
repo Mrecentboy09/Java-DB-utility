@@ -1,24 +1,37 @@
-# Compiled class file
-*.class
+/**
+ * MongoConnector Utility
+ * This class simulates a connection to a MongoDB database.
+ * * Technical Writing Note: In a real scenario, we use the MongoDB Java Driver.
+ */
+public class MongoConnector {
 
-# Log file
-*.log
+    private String connectionString;
 
-# BlueJ files
-*.ctxt
+    // Constructor to initialize the database path
+    public MongoConnector(String uri) {
+        this.connectionString = uri;
+    }
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+    /**
+     * Attempts to connect to the database.
+     * @return boolean Success status
+     */
+    public boolean connect() {
+        System.out.println("Connecting to: " + this.connectionString);
+        
+        // Simulating logic: If URI is empty, connection fails
+        if (this.connectionString == null || this.connectionString.isEmpty()) {
+            System.err.println("ERROR: Connection String is missing!");
+            return false;
+        }
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
+        System.out.println("✅ Connection established successfully.");
+        return true;
+    }
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+    public static void main(String[] args) {
+        // Example usage for the documentation
+        MongoConnector db = new MongoConnector("mongodb+srv://abhay:dublin2026@cluster0.mongodb.net/");
+        db.connect();
+    }
+}
